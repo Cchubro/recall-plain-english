@@ -1,0 +1,251 @@
+:root {
+  --ink: #1c2430;
+  --muted: #5b6573;
+  --paper: #f6f1e8;
+  --card: #fffdf8;
+  --line: #d9d0c1;
+  --navy: #16324f;
+  --navy-2: #0f2438;
+  --accent: #b45309;
+  --class-i: #9f1239;
+  --class-i-bg: #ffe4ea;
+  --class-ii: #9a3412;
+  --class-ii-bg: #ffedd5;
+  --class-iii: #3f6212;
+  --class-iii-bg: #ecfccb;
+  --class-u: #334155;
+  --class-u-bg: #e2e8f0;
+  --shadow: 0 10px 30px rgba(22, 50, 79, 0.08);
+  --radius: 14px;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+.wrap {
+  width: min(1080px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.site-header {
+  background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
+  color: #f8f4ec;
+  padding: 2.4rem 0 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #f0d7b0;
+}
+
+h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  line-height: 1.1;
+}
+
+.lede {
+  margin: 0;
+  max-width: 40rem;
+  color: #e6edf5;
+  font-size: 1.08rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  margin: -1.4rem 0 1.4rem;
+}
+
+.stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 0.9rem 1rem;
+}
+
+.stat-label {
+  display: block;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.stat strong {
+  font-size: 1.45rem;
+}
+
+.controls {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.search-label,
+.filter-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+input[type="search"],
+select {
+  font: inherit;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.7rem 0.8rem;
+  width: 100%;
+}
+
+.filter-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem;
+  margin-top: 0.9rem;
+}
+
+.status-line {
+  color: var(--muted);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.results {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 2rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.1rem 1.15rem 1.2rem;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  align-items: flex-start;
+}
+
+.card h2 {
+  margin: 0 0 0.55rem;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.9rem;
+  margin: 0 0 0.8rem;
+  color: var(--muted);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.92rem;
+}
+
+.badge {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.badge.class-i { background: var(--class-i-bg); color: var(--class-i); }
+.badge.class-ii { background: var(--class-ii-bg); color: var(--class-ii); }
+.badge.class-iii { background: var(--class-iii-bg); color: var(--class-iii); }
+.badge.class-u { background: var(--class-u-bg); color: var(--class-u); }
+
+.plain-meaning,
+.what-to-do,
+.reason,
+.extra {
+  margin: 0.45rem 0;
+}
+
+.what-to-do {
+  background: #fff7ed;
+  border-left: 4px solid var(--accent);
+  padding: 0.55rem 0.75rem;
+}
+
+details {
+  margin-top: 0.7rem;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.92rem;
+}
+
+summary {
+  cursor: pointer;
+  color: var(--navy);
+}
+
+.original {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1.4rem 0 2rem;
+  color: var(--muted);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.92rem;
+}
+
+.site-footer a {
+  color: var(--navy);
+}
+
+.empty {
+  background: var(--card);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+}
+
+@media (max-width: 800px) {
+  .stats,
+  .filter-row {
+    grid-template-columns: 1fr;
+  }
+
+  .card-top {
+    flex-direction: column;
+  }
+}

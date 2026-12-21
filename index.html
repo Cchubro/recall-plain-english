@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recall Plain-English</title>
+  <meta name="description" content="Search recent FDA drug and food recalls in plain English.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">FDA enforcement reports, rewritten for people</p>
+      <h1>Recall Plain-English</h1>
+      <p class="lede">Search recent drug and food recalls. Each card explains the FDA notice in everyday language.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats" aria-live="polite">
+      <div class="stat">
+        <span class="stat-label">Recalls shown</span>
+        <strong id="stat-total">—</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Class I in view</span>
+        <strong id="stat-class-i">—</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Most recent report</span>
+        <strong id="stat-recent">—</strong>
+      </div>
+    </section>
+
+    <form class="controls" id="filters" role="search">
+      <label class="search-label" for="search">Search
+        <input id="search" name="search" type="search" placeholder="Product, company, reason, or state" autocomplete="off">
+      </label>
+
+      <div class="filter-row">
+        <label>Category
+          <select id="category">
+            <option value="">All</option>
+            <option value="drug">Drug</option>
+            <option value="food">Food</option>
+          </select>
+        </label>
+        <label>Classification
+          <select id="classification">
+            <option value="">All</option>
+            <option value="Class I">Class I</option>
+            <option value="Class II">Class II</option>
+            <option value="Class III">Class III</option>
+            <option value="Not Yet Classified">Not yet classified</option>
+          </select>
+        </label>
+        <label>Status
+          <select id="status">
+            <option value="">All</option>
+          </select>
+        </label>
+        <label>Sort
+          <select id="sort">
+            <option value="date-desc">Newest report first</option>
+            <option value="date-asc">Oldest report first</option>
+            <option value="firm">Company A–Z</option>
+          </select>
+        </label>
+      </div>
+    </form>
+
+    <p id="status-line" class="status-line">Loading recall data…</p>
+    <section id="results" class="results" aria-label="Recall results"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Data comes from the public <a href="https://open.fda.gov/apis/drug/enforcement/">openFDA enforcement API</a>. This site is not medical advice. Confirm any recall on <a href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts">fda.gov</a> before you act. If you think a product made you sick, contact a clinician or emergency services.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
